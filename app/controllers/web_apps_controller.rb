@@ -6,7 +6,6 @@ class WebAppsController < ApplicationController
   def index
     @base_query = Site
       .includes(:categories)
-      .includes(:upvotes)
       .where.not(published_at: nil)
       .order(created_at: :desc)
 
@@ -33,7 +32,6 @@ class WebAppsController < ApplicationController
         .includes(:template_engines)
         .includes(:testing_tools)
         .includes(:categories)
-        .includes(:upvotes)
         .where.not(published_at: nil)
         .find(params.expect(:id))
 

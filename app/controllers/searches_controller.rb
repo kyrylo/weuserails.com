@@ -15,7 +15,6 @@ class SearchesController < ApplicationController
 
     @base_query = @base_query
       .includes(:categories)
-      .includes(:upvotes)
       .where.not(published_at: nil)
 
     @results_count = @base_query.count

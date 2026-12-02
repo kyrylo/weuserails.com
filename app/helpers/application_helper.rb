@@ -62,19 +62,4 @@ module ApplicationHelper
 
     first_paragraph
   end
-
-  def add_ref_param(url)
-    url + "?ref=weuserails.com"
-  end
-
-  def strip_url(url)
-    url = "https://#{url}" unless url.match?(/\A\w+:\/\//)
-    uri = URI.parse(url)
-    host = uri.host
-    host = host.sub(/\Awww\./, "") if host
-    host
-  rescue URI::InvalidURIError
-    Lapsoss.capture_message("Invalid URL in strip_url: #{url}")
-    url
-  end
 end

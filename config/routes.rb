@@ -111,8 +111,6 @@ Rails.application.routes.draw do
       as: :category,
       constraints: { slug: /[\w-]+/ }
 
-  resources :upvotes, only: %i[index create destroy]
-
   get "terms", to: "pages#terms", as: :terms
   get "privacy", to: "pages#privacy", as: :privacy
   get "about", to: "pages#about", as: :about

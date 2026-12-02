@@ -16,3 +16,24 @@
 .tag:visited {
   color: var(--gray-600);
 }
+
+.tag-list--compact {
+  gap: 0.125rem 0.5rem;
+  font-size: 0.8rem;
+}
+
+.tag-list--compact .tag {
+  padding: 0;
+  border: 0;
+  font-size: inherit;
+}
+
+.tag-list--compact .tag::before {
+  content: "[";
+  color: var(--gray-400);
+}
+
+.tag-list--compact .tag::after {
+  content: "]";
+  color: var(--gray-400);
+}

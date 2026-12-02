@@ -25,11 +25,10 @@
 <article>
   <div class="site-list">
     <div class="site-list__li">
-      <div class="site-list__marker"></div>
       <div class="site-list__content">
         <div class="site-list__header">
           <h1>
-            <%= @site.tagline %><small class="site-list__title">(<%= link_to strip_url(@site.url), add_ref_param(@site.url) %>)</small>
+            <%= @site.tagline %><small class="site-list__title">(<%= @site.year_launched %>)</small>
           </h1>
 
           <div class="pagination">
@@ -46,6 +45,7 @@
           <% @site.categories.each do |category| %>
             <li><%= link_to category.name, category_path(category), class: "tag" %></li>
           <% end %>
+          <%= render "shared/site_labels", site: @site %>
         </ul>
 
         <%= render "shared/site_meta", site: @site %>
@@ -230,23 +230,7 @@
     <h2 class="other-sites__header">similar rails web apps</h2>
     <ul class="site-list">
       <% @similar_sites.each do |site| %>
-        <li>
-          <div class="site-list__marker"></div>
-          <div class="site-list__content">
-            <div>
-              <%= link_to web_app_path(site) do %><%= site.tagline %><% end %><small class="site-list__title">(<%= link_to strip_url(site.url), add_ref_param(site.url) %>)</small>
-            </div>
-
-            <ul class="tag-list">
-              <% site.categories.each do |category| %>
-                <li>
-                  <%= link_to category.name, category_path(category), class: "tag" %>
-                </li>
-              <% end %>
-            </ul>
-            <%= render "shared/site_meta", site: site %>
-          </div>
-        </li>
+        <li><%= render "shared/web_app", site: site %></li>
       <% end %>
     </ul>
   </div>

@@ -86,7 +86,6 @@ class SitesController < ApplicationController
         }
       )
 
-      Current.user.upvotes.create!(site: @site)
       ServiceMessages::NewSiteJob.perform_later(@site)
       AutoApproveSiteJob.perform_later(@site)
 
