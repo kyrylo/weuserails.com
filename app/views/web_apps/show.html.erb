@@ -25,6 +25,7 @@
 <article>
   <div class="site-list">
     <div class="site-list__li">
+      <div class="site-list__marker"></div>
       <div class="site-list__content">
         <div class="site-list__header">
           <h1>
@@ -230,6 +231,7 @@
     <ul class="site-list">
       <% @similar_sites.each do |site| %>
         <li>
+          <div class="site-list__marker"></div>
           <div class="site-list__content">
             <div>
               <%= link_to web_app_path(site) do %><%= site.tagline %><% end %><small class="site-list__title">(<%= link_to strip_url(site.url), add_ref_param(site.url) %>)</small>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_000000) do
+ActiveRecord::Schema[8.0].define(version: 2025_09_07_105644) do
   create_table "_litestream_lock", id: false, force: :cascade do |t|
     t.integer "id"
   end
@@ -350,6 +350,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_000000) do
     t.index ["slug"], name: "index_testing_tools_on_slug", unique: true
   end
 
+  create_table "upvotes", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "site_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["site_id"], name: "index_upvotes_on_site_id"
+    t.index ["user_id", "site_id"], name: "index_upvotes_on_user_id_and_site_id", unique: true
+    t.index ["user_id"], name: "index_upvotes_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email_address", null: false
     t.string "password_digest", null: false
@@ -372,6 +382,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_000000) do
   add_foreign_key "sessions", "users"
   add_foreign_key "sites", "rails_versions"
   add_foreign_key "sites", "users"
+  add_foreign_key "upvotes", "sites"
+  add_foreign_key "upvotes", "users"
 
   # Virtual tables defined in this database.
   # Note that virtual tables may not work with other database engines. Be careful if changing database.

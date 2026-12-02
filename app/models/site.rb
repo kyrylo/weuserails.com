@@ -17,6 +17,9 @@ class Site < ApplicationRecord
   has_and_belongs_to_many :js_transpilers
   has_and_belongs_to_many :js_bundlers
 
+  has_many :upvotes, dependent: :destroy
+  has_many :upvoting_users, through: :upvotes, source: :user
+
   belongs_to :rails_version, optional: true
 
   belongs_to :user
