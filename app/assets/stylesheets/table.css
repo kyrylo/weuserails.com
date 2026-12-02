@@ -20,3 +20,11 @@
 .table tr:last-child td {
   border-bottom: none;
 }
+
+.table--tech-stack th {
+  text-align: left;
+}
+
+.table--tech-stack td {
+  padding-inline-start: 1rem;
+}

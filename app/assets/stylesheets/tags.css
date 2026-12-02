@@ -1,15 +1,15 @@
-.tag-list {
+.tag-list,
+.multiselect__preview {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.125rem 0.5rem;
+  font-size: 0.8rem;
 }
 
-.tag {
-  padding: 0 0.2rem;
-  border: 1px solid var(--border);
-  border-radius: 0.25rem;
+.tag,
+.multiselect__pill-text {
   color: var(--gray-600);
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   text-transform: lowercase;
 }
 
@@ -17,23 +17,14 @@
   color: var(--gray-600);
 }
 
-.tag-list--compact {
-  gap: 0.125rem 0.5rem;
-  font-size: 0.8rem;
-}
-
-.tag-list--compact .tag {
-  padding: 0;
-  border: 0;
-  font-size: inherit;
-}
-
-.tag-list--compact .tag::before {
+.tag::before,
+.multiselect__pill-text::before {
   content: "[";
   color: var(--gray-400);
 }
 
-.tag-list--compact .tag::after {
+.tag::after,
+.multiselect__pill-text::after {
   content: "]";
   color: var(--gray-400);
 }

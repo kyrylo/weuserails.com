@@ -106,6 +106,14 @@ footer a:visited {
   color: var(--link-color-alt);
 }
 
+footer .footer-wordmark {
+  display: inline-flex;
+  margin-inline-start: 0.125rem;
+  padding-block: 0.5rem;
+  vertical-align: baseline;
+  color: inherit;
+}
+
 .other-sites__header {
   margin: 2rem 0 0.5rem;
   font-weight: bold;

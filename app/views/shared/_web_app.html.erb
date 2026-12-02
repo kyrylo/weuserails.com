@@ -5,7 +5,7 @@
       <%= link_to_if site.published_at?, site.tagline, web_app_path(site), data: { turbo_frame: "_top" } %><small class="site-list__title">(<%= site.year_launched %>)</small>
     </div>
 
-    <ul class="tag-list tag-list--compact">
+    <ul class="tag-list">
       <% site.categories.each do |category| %>
         <li>
           <%= link_to category.name, category_path(category), class: "tag", data: { turbo_frame: "_top" } %>

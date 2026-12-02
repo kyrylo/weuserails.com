@@ -1,6 +1,13 @@
 class WebAppsController < ApplicationController
   include Pageable
 
+  TECH_STACK_GROUPS = %i[
+    databases background_job_libraries testing_tools frontend_frameworks
+    deployment_tools js_bundlers js_transpilers css_processors css_frameworks
+    asset_pipelines template_engines cache_store_implementations
+    realtime_frameworks ruby_implementations
+  ].freeze
+
   allow_unauthenticated_access
 
   def index
@@ -18,22 +25,11 @@ class WebAppsController < ApplicationController
   def show
     @site =
       Site.friendly
-        .includes(:databases)
-        .includes(:background_job_libraries)
-        .includes(:cache_store_implementations)
-        .includes(:css_frameworks)
-        .includes(:css_processors)
-        .includes(:deployment_tools)
-        .includes(:frontend_frameworks)
-        .includes(:js_bundlers)
-        .includes(:js_transpilers)
-        .includes(:realtime_frameworks)
-        .includes(:ruby_implementations)
-        .includes(:template_engines)
-        .includes(:testing_tools)
-        .includes(:categories)
+        .includes(:categories, *TECH_STACK_GROUPS)
         .where.not(published_at: nil)
         .find(params.expect(:id))
+
+    @tech_stack = TECH_STACK_GROUPS.index_with { |group| @site.public_send(group) }.compact_blank
 
     ordered_sites = Site.where.not(published_at: nil).order(created_at: :desc)
     @prev_site = ordered_sites.where("created_at < ?", @site.created_at).first

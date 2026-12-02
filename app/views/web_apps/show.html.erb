@@ -28,7 +28,7 @@
       <div class="site-list__content">
         <div class="site-list__header">
           <h1>
-            <%= @site.tagline %><small class="site-list__title">(<%= @site.year_launched %>)</small>
+            <strong><%= @site.tagline %></strong><small class="site-list__title">(<%= @site.year_launched %>)</small>
           </h1>
 
           <div class="pagination">
@@ -40,6 +40,10 @@
             <% end %>
           </div>
         </div>
+
+        <% if (website = website_uri(@site.url)) %>
+          <p class="mt-1 mb-1"><%= link_to website.host, website.to_s %></p>
+        <% end %>
 
         <ul class="tag-list">
           <% @site.categories.each do |category| %>
@@ -55,161 +59,24 @@
             <p class="site-data__description"><%= section %></p>
           <% end %>
 
-          <dl class="tech-stack">
-            <% if @site.databases.any? %>
-              <dt>databases</dt>
-              <dd>
-                <ul class="tag-list">
-                  <% @site.databases.each do |it| %>
-                    <li><%= link_to(it.name, database_tech_stack_path(it.slug), class: "tag") %></li>
-                  <% end %>
-                </ul>
-              </dd>
-            <% end %>
-
-            <% if @site.background_job_libraries.any? %>
-              <dt>background job libraries</dt>
-              <dd>
-                <ul class="tag-list">
-                  <% @site.background_job_libraries.each do |it| %>
-                    <li><%= link_to(it.name, background_job_library_tech_stack_path(it.slug), class: "tag") %></li>
-                  <% end %>
-                </ul>
-              </dd>
-            <% end %>
-
-            <% if @site.testing_tools.any? %>
-              <dt>testing tools</dt>
-              <dd>
-                <ul class="tag-list">
-                  <% @site.testing_tools.each do |it| %>
-                    <li><%= link_to(it.name, testing_tool_tech_stack_path(it.slug), class: "tag") %></li>
-                  <% end %>
-                </ul>
-              </dd>
-            <% end %>
-
-            <% if @site.frontend_frameworks.any? %>
-              <dt>frontend frameworks</dt>
-              <dd>
-                <ul class="tag-list">
-                  <% @site.frontend_frameworks.each do |it| %>
-                    <li><%= link_to(it.name, frontend_framework_tech_stack_path(it.slug), class: "tag") %></li>
-                  <% end %>
-                </ul>
-              </dd>
-            <% end %>
-
-            <% if @site.deployment_tools.any? %>
-              <dt>deployment tools</dt>
-              <dd>
-                <ul class="tag-list">
-                  <% @site.deployment_tools.each do |it| %>
-                    <li><%= link_to(it.name, deployment_tool_tech_stack_path(it.slug), class: "tag") %></li>
-                  <% end %>
-                </ul>
-              </dd>
-            <% end %>
-
-            <% if @site.js_bundlers.any? %>
-              <dt>js bundlers</dt>
-              <dd>
-                <ul class="tag-list">
-                  <% @site.js_bundlers.each do |it| %>
-                    <li><%= link_to(it.name, js_bundler_tech_stack_path(it.slug), class: "tag") %></li>
-                  <% end %>
-                </ul>
-              </dd>
-            <% end %>
-
-            <% if @site.js_transpilers.any? %>
-              <dt>js transpilers</dt>
-              <dd>
-                <ul class="tag-list">
-                  <% @site.js_transpilers.each do |it| %>
-                    <li><%= link_to(it.name, js_transpiler_tech_stack_path(it.slug), class: "tag") %></li>
-                  <% end %>
-                </ul>
-              </dd>
-            <% end %>
-
-            <% if @site.css_processors.any? %>
-              <dt>css processors</dt>
-              <dd>
-                <ul class="tag-list">
-                  <% @site.css_processors.each do |it| %>
-                    <li><%= link_to(it.name, css_processor_tech_stack_path(it.slug), class: "tag") %></li>
-                  <% end %>
-                </ul>
-              </dd>
-            <% end %>
-
-            <% if @site.css_frameworks.any? %>
-              <dt>css frameworks</dt>
-              <dd>
-                <ul class="tag-list">
-                  <% @site.css_frameworks.each do |it| %>
-                    <li><%= link_to(it.name, css_framework_tech_stack_path(it.slug), class: "tag") %></li>
-                  <% end %>
-                </ul>
-              </dd>
-            <% end %>
-
-            <% if @site.asset_pipelines.any? %>
-              <dt>asset pipelines</dt>
-              <dd>
-                <ul class="tag-list">
-                  <% @site.asset_pipelines.each do |it| %>
-                    <li><%= link_to(it.name, asset_pipeline_tech_stack_path(it.slug), class: "tag") %></li>
-                  <% end %>
-                </ul>
-              </dd>
-            <% end %>
-
-            <% if @site.template_engines.any? %>
-              <dt>template engines</dt>
-              <dd>
-                <ul class="tag-list">
-                  <% @site.template_engines.each do |it| %>
-                    <li><%= link_to(it.name, template_engine_tech_stack_path(it.slug), class: "tag") %></li>
-                  <% end %>
-                </ul>
-              </dd>
-            <% end %>
-
-            <% if @site.cache_store_implementations.any? %>
-              <dt>cache store implementations</dt>
-              <dd>
-                <ul class="tag-list">
-                  <% @site.cache_store_implementations.each do |it| %>
-                    <li><%= link_to(it.name, cache_store_implementation_tech_stack_path(it.slug), class: "tag") %></li>
-                  <% end %>
-                </ul>
-              </dd>
-            <% end %>
-
-            <% if @site.realtime_frameworks.any? %>
-              <dt>realtime frameworks</dt>
-              <dd>
-                <ul class="tag-list">
-                  <% @site.realtime_frameworks.each do |it| %>
-                    <li><%= link_to(it.name, realtime_framework_tech_stack_path(it.slug), class: "tag") %></li>
-                  <% end %>
-                </ul>
-              </dd>
-            <% end %>
-
-            <% if @site.ruby_implementations.any? %>
-              <dt>ruby implementations</dt>
-              <dd>
-                <ul class="tag-list">
-                  <% @site.ruby_implementations.each do |it| %>
-                    <li><%= link_to(it.name, ruby_implementation_tech_stack_path(it.slug), class: "tag") %></li>
-                  <% end %>
-                </ul>
-              </dd>
-            <% end %>
-          </dl>
+          <% if @tech_stack.any? %>
+            <table class="table table--tech-stack text-sm" aria-label="tech stack">
+              <tbody>
+                <% @tech_stack.each do |group, technologies| %>
+                  <tr>
+                    <th scope="row"><%= group.to_s.humanize(capitalize: false) %></th>
+                    <td>
+                      <ul class="tag-list">
+                        <% technologies.each do |technology| %>
+                          <li><%= link_to technology.name, public_send("#{group.to_s.singularize}_tech_stack_path", technology.slug), class: "tag" %></li>
+                        <% end %>
+                      </ul>
+                    </td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          <% end %>
         </div>
 
         <div class="pagination">
